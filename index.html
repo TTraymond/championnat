@@ -544,6 +544,48 @@ body.mtmode .filters { position: static; }
 #txBox .tx-ins ul { margin: 6px 0; padding-left: 20px; line-height: 1.7; }
 #txBox .tx-ins li { margin: 4px 0; }
 body.txmode .filters { position: static; }
+/* v36 mode table : suite */
+.mt-hud { display: flex; flex-wrap: wrap; gap: 2px 5px; justify-content: center; margin-top: 3px; line-height: 1.25; }
+.mt-h { font-size: 10.5px; color: var(--muted); white-space: nowrap; } .mt-h b { color: var(--fg); font-size: 11.5px; }
+.mt-h.hi b { color: #f59e0b; } .mt-h.lo b { color: #38bdf8; } .mt-h.n { opacity: .7; }
+.mt-seat { width: 138px; }
+.mt-prow { display: flex; gap: 8px; align-items: stretch; margin: 6px 0; }
+.mt-pbtn { flex: 1; text-align: left; min-height: 52px; padding: 6px 12px; border-radius: 12px; border: 1px solid var(--line2); background: var(--panel2); color: var(--fg); font: inherit; cursor: pointer; display: flex; flex-direction: column; justify-content: center; }
+.mt-pbtn small { color: var(--muted); font-size: 12px; } .mt-pbtn .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+.mt-star { min-width: 48px; min-height: 52px; border-radius: 12px; border: 1px solid var(--line2); background: var(--panel2); color: var(--muted); font-size: 20px; cursor: pointer; }
+.mt-star.on { color: #fbbf24; border-color: #fbbf24; }
+.mt-pres { max-height: 34vh; overflow: auto; margin-top: 8px; }
+.mt-tabs { gap: 6px; }
+.mt-manrows { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin-top: 8px; }
+.mt-mrow { display: flex; align-items: center; gap: 6px; font-size: 13px; } .mt-mrow > span:first-child { flex: 1; min-width: 70px; }
+.mt-mrow input { width: 64px; text-align: center; }
+.mt-step { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line2); background: var(--panel2); color: var(--fg); font-size: 20px; font-weight: 700; cursor: pointer; }
+.mt-mx { display: inline-flex; gap: 2px; }
+.mt-spotbar { margin: 4px 0 6px; }
+.mt-ta { width: 100%; min-height: 64px; border-radius: 12px; background: var(--panel2); color: var(--fg); border: 1px solid var(--line2); padding: 8px 10px; font: inherit; font-size: 15px; }
+.mt-note { border: 1px solid color-mix(in srgb, #fbbf24 40%, transparent); background: color-mix(in srgb, #fbbf24 10%, var(--panel)); border-radius: 12px; padding: 8px 12px; font-size: 14px; margin-bottom: 6px; }
+.mt-eq { border: 1px solid var(--line2); border-radius: 14px; padding: 10px 12px; background: var(--panel2); }
+.mt-eqrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 0; font-size: 14px; } .mt-eqrow b { font-size: 20px; }
+.mt-grid button.rg { box-shadow: inset 0 0 0 2px #38bdf8; }
+.mt-grid button.rg.plus { box-shadow: inset 0 0 0 2px #38bdf8, inset 0 0 0 4px var(--accent); }
+.mt-leg .rgk { box-shadow: inset 0 0 0 2px #38bdf8; background: var(--panel2); }
+.mt-flop { border: 1px solid var(--line2); border-radius: 14px; padding: 10px 12px; background: var(--panel2); }
+.mt-ft { width: 100%; border-collapse: collapse; margin-top: 8px; } .mt-ft th, .mt-ft td { padding: 6px 8px; text-align: center; font-size: 13px; border-top: 1px solid var(--line); } .mt-ft .l { text-align: left; }
+.mt-hint2 { font-size: 13px; margin-top: 6px; color: var(--fg); }
+/* grille agrandie : la grille passe en grand, la table se réduit */
+.mt.big .mt-main { grid-template-columns: minmax(0, .6fr) minmax(460px, 1.4fr); }
+.mt.big .mt-felt { min-height: 260px; } .mt.big .mt-seat { width: 104px; min-height: 64px; } .mt.big .mt-hud { display: none; }
+.mt.big .mt-grid { gap: 3px; } .mt.big .mt-grid button { font-size: 14px; }
+@media (max-width: 980px), (orientation: portrait) { .mt.big .mt-main { grid-template-columns: 1fr; } }
+/* thème clair */
+.mt.light { --bg: #f3f0e8; --panel: #ffffff; --panel2: #ece8dd; --line: rgba(0,0,0,.1); --line2: rgba(0,0,0,.22); --fg: #1d2428; --muted: #566661; --dim: #6c7a75; --accent-ink: #fff; background: var(--bg); color: var(--fg); border-radius: 14px; padding: 8px; }
+.mt.light .mt-seat { background: #fff; } .mt.light .mt-seat.me { background: #f7ecd2; }
+.mt.light .mt-grid button.hit { color: #fff; } .mt.light .mt-sheet { background: #fff; color: #1d2428; }
+.mt.light .mt-chip { background: #ece8dd; color: #1d2428; } .mt.light .mt-chip.on { background: var(--accent); color: #fff; }
+/* grille agrandie : les sièges passent en bandeau compact à côté de la grande grille */
+.mt.big .mt-felt { aspect-ratio: auto; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.mt.big .mt-cloth, .mt.big .mt-center { display: none; }
+.mt.big .mt-seat { position: static; transform: none; width: auto; min-height: 60px; }
 
 .tts-b { margin-left: 8px; padding: 1px 7px; border-radius: 8px; border: 1px solid var(--line2, #3a4650); background: transparent; color: inherit; font-size: 13px; line-height: 1.5; cursor: pointer; vertical-align: middle; text-transform: none; letter-spacing: 0; opacity: .75; }
 .tts-b:hover { opacity: 1; } .tts-b.on { opacity: 1; border-color: #fbbf24; color: #fbbf24; }
@@ -3831,7 +3873,7 @@ function renderReplay() {
   const star = !!(S.stars || {})[h.id], hn = (S.hnotes || {})[h.id] || '';
   const log = steps.map((z, j) => `<div class="${z.kind === 'st' ? 'st' : ''} ${j === i ? 'cur' : ''}" data-step="${j}">${esc(z.txt)}</div>`).join('');
   el.innerHTML = `<div class="row" style="justify-content:space-between"><div style="min-width:0"><h2>${esc(T.nm)} <span class="fb ${T.fmt}">${FL[T.fmt]}</span></h2><div class="small muted">${frDate(localDate(h.t))} ${timeOf(h.t)} · niveau ${h.lv} · ${h.sb}/${h.bb}${h.an ? ' ante ' + h.an : ''} · table ${h.tno || ''} · main ${esc(h.id)}</div>${RP.ctx ? `<div class="small" style="margin-top:4px">${RP.ctx}</div>` : ''}</div>
-    <div class="row"><button class="btn sm" id="rpBackB">← Retour</button><button class="btn sm" data-rph="-1" ${RP.li ? '' : 'disabled'}>‹ Main préc.</button><span class="small muted">${RP.li + 1} / ${RP.list.length}</span><button class="btn sm" data-rph="1" ${RP.li < RP.list.length - 1 ? '' : 'disabled'}>Main suiv. ›</button><button class="btn sm" id="rpSim" title="Recrée cette table dans le simulateur">Ouvrir dans le simulateur</button><button class="btn sm" id="rpEq" title="Calcule l'équité de ta main à l'étape affichée">🧮 Équité à ce moment</button><button class="btn sm ${star ? 'primary' : ''}" id="rpStar" title="Marquer à revoir">${star ? '★ À revoir' : '☆ À revoir'}</button></div></div>
+    <div class="row"><button class="btn sm" id="rpBackB">← Retour</button><button class="btn sm" data-rph="-1" ${RP.li ? '' : 'disabled'}>‹ Main préc.</button><span class="small muted">${RP.li + 1} / ${RP.list.length}</span><button class="btn sm" data-rph="1" ${RP.li < RP.list.length - 1 ? '' : 'disabled'}>Main suiv. ›</button><button class="btn sm" id="rpSim" title="Recrée cette table dans le simulateur">Ouvrir dans le simulateur</button><button class="btn sm" id="rpMt" title="Recrée cette table dans le Mode table (tablette)">Ouvrir dans le Mode table</button><button class="btn sm" id="rpEq" title="Calcule l'équité de ta main à l'étape affichée">🧮 Équité à ce moment</button><button class="btn sm ${star ? 'primary' : ''}" id="rpStar" title="Marquer à revoir">${star ? '★ À revoir' : '☆ À revoir'}</button></div></div>
     <div class="rpgrid"><div>${feltHTML(h, s)}
       <div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm" data-rp="0">⏮</button><button class="btn sm" data-rp="-1">◀ Préc.</button><button class="btn sm primary" data-rp="play">${RP.timer ? 'Pause' : 'Lecture'}</button><button class="btn sm" data-rp="1">Suiv. ▶</button><button class="btn sm" data-rp="9">⏭</button></div>
       <div style="text-align:center;margin-top:8px;font-weight:600">${esc(s.txt)}</div></div>
@@ -3841,6 +3883,7 @@ function renderReplay() {
   const cur = el.querySelector('.log .cur'); if (cur) cur.scrollIntoView({ block: 'nearest' });
   $('rpBackB').onclick = () => showTab(rpBack || 'hands');
   $('rpSim').onclick = () => simFromHand(RP.k);
+  $('rpMt').onclick = () => { simFromHand(RP.k); MTU.sheet = ''; MTU.pick = ''; showTab('mt'); };
   $('rpEq').onclick = () => {
     const h = S.hands[RP.k], st = RP.steps[RP.i];
     const board = (h.bd || '').split(' ').filter(Boolean).slice(0, st.board).join(' ');
@@ -4248,6 +4291,7 @@ function seatInfo(i) {
     const P = pstat(nm), useF = fmt !== 'ALL' && (P[fmt].n || 0) >= 150, f = getModel().fac[nm] || { c: 1, s: 1, oc: 0, ec: 0, os: 0, es: 0 };
     return { ...base, name: nm, label: nm, S: useF ? P[fmt] : P.ALL, sFmt: useF ? fmt : 'ALL', fac: f, prof: profG().get(nm) || 'unk' };
   }
+  if (s.tg.startsWith('m:')) return mtManualSeat(base, s.tg.slice(2));
   if (s.tg.startsWith('a:')) { const k = s.tg.slice(2), A = archStat(k, fmt); return { ...base, label: PROF_LABEL[k] + ' (type)', arch: k, S: A.S, fac: A.fac, prof: k, members: A.n }; }
   return { ...base, label: 'Field moyen', S: F, fac: { c: 1, s: 1, oc: 0, ec: 0 }, prof: 'unk', field: true };
 }
@@ -5931,6 +5975,7 @@ async function restore(d) {
   if (d.coach) { CST = { h: { ...CST.h, ...(d.coach.h || {}) }, sess: [...CST.sess, ...(d.coach.sess || [])] }; await saveCo(); }
   if (d.card) { const seen = new Set(KCS.rq.map(x => x.id)); KCS = { ...KCS, ch: KCS.ch || d.card.ch || null, chHist: [...KCS.chHist, ...(d.card.chHist || []).filter(x => !KCS.chHist.some(y => y.start === x.start))], rq: [...KCS.rq, ...(d.card.rq || []).filter(x => !seen.has(x.id))] }; await saveKc(); }
   if (d.tx) { TXST.gto = { ...TXST.gto, ...d.tx }; await txSave(); }
+  if (d.mtx) { const m = d.mtx; MTX.fav = [...new Set([...MTX.fav, ...(m.fav || [])])]; MTX.man = { ...(m.man || {}), ...MTX.man }; MTX.notes = { ...(m.notes || {}), ...MTX.notes }; const seen = new Set(MTX.favS.map(f => f.snap)); MTX.favS = [...MTX.favS, ...(m.favS || []).filter(f => !seen.has(f.snap))]; await mtxSave(); }
   if (d.arcade) { ARC = { ...ARC, ...d.arcade, daily: { ...ARC.daily, ...(d.arcade.daily || {}) } }; await saveArc(); }
   S.alias = { ...S.alias, ...(d.alias || {}) }; S.serGroups = { ...S.serGroups, ...(d.serGroups || {}) }; await sset('alias', S.alias); await sset('serGroups', S.serGroups);
   S.stars = { ...(S.stars || {}), ...(d.stars || {}) }; S.hnotes = { ...(S.hnotes || {}), ...(d.hnotes || {}) }; if (d.trHist && !trHist.length) trHist = d.trHist;
@@ -5941,7 +5986,7 @@ async function exportAll() {
   if (!S.hands.length && !Object.keys(S.report).length) return toast('Rien à sauvegarder.');
   busy(true, 'Compression…'); await tick();
   try {
-    const json = JSON.stringify({ app: 'championnat-tracker', v: 1, date: new Date().toISOString(), hero: S.hero, hands: S.hands, report: S.report, notes: S.notes, fmtOv: S.fmtOv, table: S.table, stars: S.stars, hnotes: S.hnotes, trHist, alias: S.alias, serGroups: S.serGroups, focus: S.focus, arcade: ARC, simScen: SIMSCEN, coach: CST, drills: DRL, card: KCS, tx: TXST.gto });
+    const json = JSON.stringify({ app: 'championnat-tracker', v: 1, date: new Date().toISOString(), hero: S.hero, hands: S.hands, report: S.report, notes: S.notes, fmtOv: S.fmtOv, table: S.table, stars: S.stars, hnotes: S.hnotes, trHist, alias: S.alias, serGroups: S.serGroups, focus: S.focus, arcade: ARC, simScen: SIMSCEN, coach: CST, drills: DRL, card: KCS, tx: TXST.gto, mtx: MTX });
     const gz = !!window.CompressionStream;
     const blob = gz ? await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'))).blob() : new Blob([json], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `ChampionnatTracker_${localDate(Date.now())}.json${gz ? '.gz' : ''}`;
@@ -7019,15 +7064,15 @@ function mtSeatHtml(p) {
     <span class="mt-pos">${lbl}${p === SIM.btn ? ' <i class="mt-d">D</i>' : ''}</span>
     <span class="mt-nm">${esc(name)}</span>
     ${isH ? '' : `<span class="mt-pr" style="--pc:${PROF_COL[si.arch || si.prof] || PROF_COL.unk}">${si.field ? 'moyen' : PROF_LABEL[si.arch || si.prof] || ''}</span>`}
-    <span class="mt-stk">${mtNum(si.stack)}<small> bb</small></span>${bty}
+    <span class="mt-stk">${mtNum(si.stack)}<small> bb</small></span>${bty}${mtHudHtml(si, isH)}
     ${role ? `<span class="mt-role">${role}</span>` : ''}</button>`;
 }
-function mtGrid(dec, X, Fr, cl) {
+function mtGrid(dec, X, Fr, cl, RG) {
   const RK2 = 'AKQJT98765432'; let g = '';
   for (let a = 0; a < 13; a++) for (let b = 0; b < 13; b++) {
     const x = RK2[a], y = RK2[b], c = a === b ? x + x : a < b ? x + y + 's' : y + x + 'o', e = X.ev[c], inX = X.set.has(c), inF = Fr.set.has(c);
     const bg = inX ? `color-mix(in srgb, var(--felt) ${Math.min(100, 50 + 22 * e)}%, var(--panel2))` : `color-mix(in srgb, var(--bad) ${Math.min(40, 8 + 12 * -e)}%, var(--panel2))`;
-    g += `<button class="${inX ? 'hit' : ''} ${inX !== inF ? (inX ? 'plus' : 'moins') : ''} ${cl === c ? 'cur' : ''}" style="background:${bg}" data-mtc="${c}">${c}</button>`;
+    g += `<button class="${inX ? 'hit' : ''} ${inX !== inF ? (inX ? 'plus' : 'moins') : ''} ${cl === c ? 'cur' : ''} ${RG && RG.has(c) ? 'rg' : ''}" style="background:${bg}" data-mtc="${c}">${c}</button>`;
   }
   return `<div class="mt-grid">${g}</div>`;
 }
@@ -7045,13 +7090,16 @@ function mtSide() {
   if (MTU.pick) h += `<div class="mt-hint">👆 Touche sur la table le joueur qui ${MTU.pick === 'shover' ? 'a fait tapis' : MTU.pick === 'opener' ? 'a ouvert' : 'a payé l\'open'}.</div>`;
   if (sit === 'vsopen') h += `<div class="mt-row"><span class="lbl">Open</span>${[2, 2.2, 2.5, 3].map(v => `<button class="mt-chip ${SIM.osize === v ? 'on' : ''}" data-mtos="${v}">${mtNum(v)} bb</button>`).join('')}<button class="mt-chip ${MTU.pick === 'caller' ? 'on' : ''}" data-mtpk="caller">${SIM.caller >= 0 ? 'Payé par ' + SIM_LBL[SIM.n][SIM.caller] : '+ un joueur a payé'}</button>${SIM.caller >= 0 ? '<button class="mt-chip" data-mtnocall="1">✕</button>' : ''}</div>`;
   if (sit !== 'open' && !MTU.pick) h += `<div class="mt-row small muted">${sit === 'vsshove' ? 'Tapis de' : 'Ouvreur :'} <b>${SIM_LBL[SIM.n][sit === 'vsshove' ? SIM.shover : SIM.opener]}</b> · <button class="mt-link" data-mtpk="${sit === 'vsshove' ? 'shover' : 'opener'}">changer</button></div>`;
+  h += mtSpotBar();
   if (!dec) return h + mtIcmBlock() + `<div class="mt-empty">${sit === 'open' ? 'En grosse blinde, le pot ne peut pas être non ouvert : déplace le bouton ou choisis une autre situation.' : 'Le joueur choisi doit parler avant toi.'}</div>`;
   const X = rangeOf(dec), Fr = rangeOf(dec, fieldOpt()), cl = handCl(SIM.hand);
+  let RG = null; if (MTX.rng) { const q = mtEq(dec, cl || 'AKs'); if (q && q.rngPct != null) RG = K.topRange(q.rngPct).cls; }
   h += `<div class="mt-dec"><div class="mt-title">${esc(dec.title)} <span class="muted">· ${mtNum(dec.eff)} bb effectifs</span></div>
     <div class="mt-kpis"><div><b>${X.pct.toFixed(0)} %</b><span>des mains en ${dec.verb} contre eux</span></div><div><b class="muted">${Fr.pct.toFixed(0)} %</b><span>contre un field moyen</span></div></div>
-    ${mtVerdict(dec, X, Fr, cl)}${mtGrid(dec, X, Fr, cl)}
-    <div class="mt-leg"><span><i style="background:var(--felt)"></i>${dec.verb}</span><span><i class="plus"></i>en plus contre eux</span><span><i class="moins"></i>à retirer contre eux</span></div></div>`;
+    ${mtVerdict(dec, X, Fr, cl)}${mtEqBlock(dec, cl)}${mtGrid(dec, X, Fr, cl, RG)}
+    <div class="mt-leg"><span><i style="background:var(--felt)"></i>${dec.verb}</span><span><i class="plus"></i>en plus contre eux</span><span><i class="moins"></i>à retirer contre eux</span>${RG ? '<span><i class="rgk"></i>sa range</span>' : ''}</div></div>`;
   h += mtIcmBlock();
+  h += mtFlopBlock(dec);
   return h;
 }
 function mtIcmBlock() {
@@ -7068,9 +7116,10 @@ function mtSeatSheet(p) {
   const stk = +s.S || 1;
   return `<div class="mt-sh-h"><b>${SIM_LBL[SIM.n][i]} · ${esc(isH ? 'Moi' : si.field ? 'Field moyen' : si.label)}</b><button class="btn sm" data-mtclose="1">Fermer</button></div>
     <div class="mt-sh-sec"><div class="lbl">Tapis</div><div class="mt-stkbig"><button data-mtd="-5">−5</button><button data-mtd="-1">−1</button><button data-mtd="-0.5">−½</button><b>${mtNum(stk)} bb</b><button data-mtd="0.5">+½</button><button data-mtd="1">+1</button><button data-mtd="5">+5</button></div>
-      <div class="mt-row">${MT_STK.map(v => `<button class="mt-chip ${stk === v ? 'on' : ''}" data-mtst="${v}">${v}</button>`).join('')}</div></div>
+      <div class="mt-row">${MT_STK.map(v => `<button class="mt-chip ${stk === v ? 'on' : ''}" data-mtst="${v}">${v}</button>`).join('')}</div>
+      <div class="mt-row"><label class="small">Tapis exact <input type="number" step="0.5" min="0.5" inputmode="decimal" data-mtstk="1" value="${stk}" style="width:90px"> bb</label></div></div>
     ${mtKO() ? `<div class="mt-sh-sec"><div class="lbl">Prime sur sa tête</div><div class="mt-row">${MT_BTY.map(v => `<button class="mt-chip ${(+s.bty || 0) === v ? 'on' : ''}" data-mtbt="${v}">${v ? eur(v) : 'aucune'}</button>`).join('')}<input type="number" min="0" step="0.5" value="${+s.bty || 0}" data-mtbty="1" style="width:84px"> €</div><div class="small muted">≈ ${mtNum(btyBB(si))} bb avec tes réglages (BB actuelle ${SIM.bbChips}, part comptée ${SIM.btyShare} %).</div></div>` : ''}
-    ${isH ? '' : `<div class="mt-sh-sec"><div class="lbl">Qui est-ce ?</div>
+    ${isH ? '' : `<div class="mt-sh-sec"><div class="lbl">Qui est-ce ?</div><div class="mt-row"><button class="btn primary" data-mtopen="pick">🔎 Choisir, chercher ou saisir un adversaire…</button></div>
       ${list.length ? `<div class="mt-row">${list.slice(0, 18).map(n => `<button class="mt-chip ${tgv === n ? 'on' : ''}" data-mtpl="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : '<div class="small muted">Ta liste « Préparation » est vide : tu peux y coller les pseudos de ta table.</div>'}
       <div class="mt-row"><input type="search" list="plList" placeholder="Autre pseudo…" data-mtname="1" value="${esc(list.includes(tgv) ? '' : tgv)}" autocomplete="off" style="flex:1;min-width:160px"></div>
       <div class="mt-row"><button class="mt-chip ${s.tg === 'f' ? 'on' : ''}" data-mttg="f">Field moyen</button>${PROF_ORDER.filter(k => k !== 'unk').map(k => `<button class="mt-chip ${s.tg === 'a:' + k ? 'on' : ''}" data-mttg="a:${k}" style="--pc:${PROF_COL[k]}"><i class="dot"></i>${PROF_LABEL[k]}</button>`).join('')}</div></div>`}
@@ -7104,11 +7153,11 @@ function renderMt() {
     <div class="mt-grp"><span class="lbl">Joueurs</span>${[2, 3, 4, 5, 6, 7, 8].map(k => `<button class="mt-chip ${n === k ? 'on' : ''}" data-mtn="${k}">${k}</button>`).join('')}</div>
     <div class="mt-grp"><span class="lbl">Format</span>${[['ALL', 'Tous'], ...fmts.map(f => [f, FL[f]])].map(([k, l]) => `<button class="mt-chip ${SIM.fmt === k ? 'on' : ''}" data-mtf="${k}">${l}</button>`).join('')}</div>
     <div class="mt-grp"><span class="lbl">Enjeu</span>${[[0, 'Chip EV'], [0.25, 'Places proches'], [0.4, 'Bulle'], ['tf', 'Table finale']].map(([k, l]) => `<button class="mt-chip ${String(SIM.icm) === String(k) ? 'on' : ''}" data-mti="${k}">${l}</button>`).join('')}${SIM.icm === 'tf' ? `<button class="mt-chip mt-pay ${SIM.pay ? '' : 'todo'}" data-mtsheet="icm">💰 Paiements${SIM.pay ? ' · ' + eur(payOf(SIM.n).reduce((a, b) => a + b, 0)) : ' à saisir'}</button>` : ''}</div>
-    <div class="mt-grp mt-tools"><button class="mt-chip" data-mtbtnmv="-1" title="Bouton vers la droite">◀ D</button><button class="mt-chip" data-mtbtnmv="1" title="Main suivante : le bouton avance">D ▶</button><button class="mt-chip" data-mtundo="1" ${MTU.hist.length ? '' : 'disabled'}>↶ Retour</button><button class="mt-chip" data-mtsheet="set">⚙ Réglages</button><button class="mt-chip" data-mtfs="1">${document.fullscreenElement ? '⤡ Quitter' : '⛶ Plein écran'}</button></div></div>`;
+    <div class="mt-grp mt-tools"><button class="mt-chip" data-mtbtnmv="-1" title="Bouton vers la droite">◀ D</button><button class="mt-chip" data-mtbtnmv="1" title="Main suivante : le bouton avance">D ▶</button><button class="mt-chip" data-mtundo="1" ${MTU.hist.length ? '' : 'disabled'}>↶ Retour</button><button class="mt-chip" data-mtsheet="fav">⭐ Spots${MTX.favS.length ? ' (' + MTX.favS.length + ')' : ''}</button><button class="mt-chip ${MTX.big ? 'on' : ''}" data-mtview="big" title="Agrandir la grille">▣ Grille</button><button class="mt-chip" data-mtview="light" title="Thème clair / sombre">${MTX.light ? '🌙' : '☀️'}</button><button class="mt-chip" data-mtsheet="view">🎨 Affichage</button><button class="mt-chip" data-mtsheet="set">⚙ Réglages</button><button class="mt-chip" data-mtfs="1">${document.fullscreenElement ? '⤡ Quitter' : '⛶ Plein écran'}</button></div></div>`;
   const felt = `<div class="mt-felt"><div class="mt-cloth"></div>${Array.from({ length: n }, (_, p) => mtSeatHtml(p)).join('')}
     <div class="mt-center"><b>${n} joueurs · ${SIM_LBL[n][SIM.hero]}</b><span>pot de départ ${mtNum(D)} bb${SIM.ante ? ' · antes ' + mtNum(Math.round(SIM.ante * 1000) / 10) + ' %' : ''}</span><span>${SIM.icm === 'tf' ? 'Table finale (ICM exact)' : SIM.icm === 'ref' ? 'ICM selon la référence' : SIM.icm ? 'ICM +' + Math.round(SIM.icm * 100) + ' %' : 'Chip EV'}${mtKO() ? ' · primes comptées' : ''}</span></div></div>`;
-  const sheet = MTU.sheet === 'seat' && MTU.seat >= 0 && MTU.seat < n ? mtSeatSheet(MTU.seat) : MTU.sheet === 'icm' ? mtIcmSheet() : MTU.sheet === 'set' ? mtSetSheet() : '';
-  el.innerHTML = `<div class="mt ${MTU.fs ? 'fs' : ''}" id="mtRoot">${top}<div class="mt-main">${felt}<div class="mt-side">${mtSide()}</div></div>
+  const sheet = MTU.sheet === 'seat' && MTU.seat >= 0 && MTU.seat < n ? mtSeatSheet(MTU.seat) : MTU.sheet === 'icm' ? mtIcmSheet() : MTU.sheet === 'set' ? mtSetSheet() : MTU.sheet === 'pick' && MTU.seat >= 0 && MTU.seat < n ? mtPickSheet(MTU.seat) : MTU.sheet === 'hud' ? mtHudSheet() : MTU.sheet === 'fav' ? mtFavSheet() : MTU.sheet === 'view' ? mtViewSheet() : '';
+  el.innerHTML = `<div class="mt ${MTU.fs ? 'fs' : ''} ${MTX.big ? 'big' : ''} ${MTX.light ? 'light' : ''}" id="mtRoot" style="${mtRootStyle()}">${top}<div class="mt-main">${felt}<div class="mt-side">${mtSide()}</div></div>
     ${sheet ? `<div class="mt-veil" data-mtclose="1"></div><div class="mt-sheet">${sheet}</div>` : ''}
     <div class="mt-foot small muted">Pour préparer et revoir tes spots, pas pendant une main jouée en ligne. Les calculs sont ceux du Simulateur : push/fold et 3-bet tapis, fréquences réelles de tes adversaires ramenées vers le field.</div></div>`;
 }
@@ -7165,6 +7214,225 @@ function mtPayDone() {
   });
   document.addEventListener('fullscreenchange', () => { MTU.fs = !!document.fullscreenElement; if (curTab === 'mt') renderMt(); });
   let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (curTab === 'mt') renderMt(); }, 200); });
+})();
+
+// ===================== v36 : MODE TABLE, SUITE =====================
+// Adversaire par siège (favoris, récents, recherche, profils, saisie manuelle), mini-HUD, spots favoris + notes,
+// équité contre sa range, flop par famille, grille agrandie, thème clair, couleurs réglables.
+// Outil de préparation et de revue.
+const MTX = { fav: [], rec: [], tab: 'pl', q: '', hud: ['vpip', 'pfr', '3b'], favS: [], notes: {}, man: {}, big: false, light: false, col: { ok: '', bad: '' }, rng: false, flop: false, fam: 'mono', frole: 'A', noteEd: false };
+const MTD = { name: '', n: 30, v: {} };      // brouillon de la saisie manuelle
+(async () => { try { const d = await sget('mtx'); if (d && typeof d === 'object') Object.assign(MTX, d, { noteEd: false }); } catch (e) { } })();
+const mtxSave = () => sset('mtx', MTX);
+const MTH = [['vpip', 'VPIP'], ['pfr', 'PFR'], ['3b', '3B'], ['f3', 'F3B'], ['fs', 'F/steal'], ['fo', 'F/open'], ['ca', 'CallAI'], ['os', 'SHV'], ['cb', 'CB'], ['fc', 'F/CB'], ['xr', 'XR'], ['wtsd', 'WTSD'], ['af', 'AF']];
+// stats saisissables à la main : [clé, libellé, aide]
+const MTM_F = [['vpip', 'VPIP', 'Joue la main'], ['pfr', 'PFR', 'Relance préflop'], ['rfi', 'Open', 'Open-raise quand tout le monde a passé'], ['tb', '3-bet', 'Relance face à un open'], ['f3', 'Fold vs 3-bet', 'Passe après avoir ouvert puis subi un 3-bet'], ['fs', 'Fold vs steal', 'Passe de SB/BB face à un vol'], ['fo', 'Fold vs open', 'Se couche face à un open'], ['sh', 'Tapis ≤ 15 bb', 'Fait tapis en premier avec ≤ 15 bb'], ['ca', 'Call de tapis', 'Paie un tapis préflop']];
+
+// ---------- adversaire saisi à la main : même forme que les stats d'un joueur, ramenée vers le field ----------
+function mtManualSeat(base, nm) {
+  const F = base.F, m = (MTX.man || {})[nm] || {}, n = Math.max(5, +m.n || 30), S2 = { ...F }, has = k => m[k] !== '' && m[k] != null && isFinite(+m[k]);
+  const fr = (o, h) => F[o] ? (F[h] || 0) / F[o] : 0;
+  if (has('vpip') || has('pfr')) { S2.n = n; S2.vp = n * (has('vpip') ? m.vpip / 100 : fr('n', 'vp')); S2.pr = n * (has('pfr') ? m.pfr / 100 : fr('n', 'pr')); }
+  const pair = (k, o, h) => { if (has(k)) { S2[o] = n; S2[h] = n * m[k] / 100; } };
+  pair('tb', 'o3', 'h3'); pair('f3', 'of3', 'hf3'); pair('fs', 'ofs', 'hfs'); pair('fo', 'qo_n', 'qo_F');
+  if (has('rfi')) { const fo = F.rfiO ? 100 * F.rfiH / F.rfiO : 25, ratio = fo > 0 ? m.rfi / fo : 1; ['EP', 'MP', 'CO', 'BTN', 'SB', 'BB'].forEach(p => { const r = Math.min(0.95, Math.max(0.01, fr('ro_' + p, 'rh_' + p) * ratio)); S2['ro_' + p] = n; S2['rh_' + p] = n * r; }); }
+  const w = n / (n + 12), fz = (v, fv) => fv > 0 ? 1 + (Math.max(0.15, Math.min(3, v / fv)) - 1) * w : 1;
+  const fca = F.oca ? 100 * F.hca / F.oca : 0, fsh = F.oos ? 100 * F.hos / F.oos : 0;
+  const fac = { c: has('ca') ? fz(+m.ca, fca) : 1, s: has('sh') ? fz(+m.sh, fsh) : 1, oc: n * 0.3, ec: n, os: n * 0.3, es: n };
+  return { ...base, label: nm + ' ✍', manual: nm, S: S2, fac, prof: has('vpip') && has('pfr') ? C.profile(S2).k : 'unk' };
+}
+
+// ---------- mini-HUD sur les sièges ----------
+function mtHudHtml(si, isH) {
+  if (isH || !MTX.hud.length || !si || !si.S) return '';
+  const chips = MTX.hud.map(k => {
+    const lab = (MTH.find(x => x[0] === k) || [k, k])[1], x = C.val(si.S, k), f = si.F ? C.val(si.F, k).v : null;
+    if (x.v == null) return `<span class="mt-h">${lab} <b>–</b></span>`;
+    const dv = f == null ? 0 : x.v - f, big = k === 'af' ? 0.6 : 8, cls = Math.abs(dv) >= big && x.o >= 10 ? (dv > 0 ? 'hi' : 'lo') : '';
+    return `<span class="mt-h ${cls}">${lab} <b>${k === 'af' ? x.v.toFixed(1) : Math.round(x.v)}</b></span>`;
+  }).join('');
+  return `<span class="mt-hud">${chips}<span class="mt-h n">${nf0.format(si.S.n || 0)} m.</span></span>`;
+}
+function mtHudSheet() {
+  return `<div class="mt-sh-h"><b>Stats affichées sur les sièges</b><button class="btn sm" data-mtclose="1">Fermer</button></div>
+    <div class="mt-sh-sec"><div class="small muted">Touche pour afficher ou masquer. Orange : au-dessus du field ; bleu : en dessous (écart net, au moins 10 mains).</div>
+    <div class="mt-row">${MTH.map(([k, l]) => `<button class="mt-chip ${MTX.hud.includes(k) ? 'on' : ''}" data-mthud="${k}">${l}</button>`).join('')}</div>
+    <div class="mt-row"><button class="btn ghost" data-mthudset="none">Aucune</button><button class="btn ghost" data-mthudset="std">VPIP · PFR · 3B</button><button class="btn ghost" data-mthudset="full">VPIP · PFR · 3B · F3B · CB · F/CB</button></div></div>`;
+}
+
+// ---------- choix de l'adversaire ----------
+const mtPlayers = () => [...IDX.keys()].filter(n => n !== S.hero);
+function mtPickRows(list) {
+  return list.map(n => { const k = (IDX.get(n) || []).length, pr = profG().get(n) || 'unk', f = MTX.fav.includes(n);
+    return `<div class="mt-prow"><button class="mt-pbtn" data-mtpick="${esc(n)}"><b>${esc(n)}</b><small>${nf0.format(k)} mains · <i class="dot" style="background:${PROF_COL[pr]}"></i>${PROF_LABEL[pr]}</small></button><button class="mt-star ${f ? 'on' : ''}" data-mtfav="${esc(n)}" aria-label="Favori">${f ? '★' : '☆'}</button></div>`; }).join('');
+}
+function mtPickResults() {
+  const q = (MTX.q || '').trim().toLowerCase();
+  let L = mtPlayers();
+  if (q) L = L.filter(n => n.toLowerCase().includes(q) || aliasesOf(n).some(a => a.toLowerCase().includes(q)));
+  L.sort((a, b) => (IDX.get(b) || []).length - (IDX.get(a) || []).length);
+  return L.length ? mtPickRows(L.slice(0, 30)) + (L.length > 30 ? `<div class="small muted">${L.length - 30} autres : affine la recherche.</div>` : '') : '<div class="small muted">Aucun joueur trouvé dans tes mains. Pour un joueur inconnu : onglet « Saisie manuelle ».</div>';
+}
+function mtManNames() { return Object.keys(MTX.man || {}); }
+function mtPickSheet(p) {
+  const s = SIM.phys[p], i = mtIdx(p), tab = MTX.tab;
+  const tabs = [['pl', 'Joueurs'], ['pr', 'Profils'], ['man', 'Saisie manuelle']].map(([k, l]) => `<button class="mt-chip ${tab === k ? 'on' : ''}" style="flex:1" data-mttab="${k}">${l}</button>`).join('');
+  let body = '';
+  if (tab === 'pl') {
+    const table = (S.table || []).map(canon).filter(n => IDX.has(n) && n !== S.hero), fav = MTX.fav.filter(n => IDX.has(n)), rec = MTX.rec.filter(n => IDX.has(n) && !MTX.fav.includes(n));
+    const chip = n => `<button class="mt-chip ${s.tg === 'p:' + n ? 'on' : ''}" data-mtpick="${esc(n)}">${esc(n)}</button>`;
+    body = `${fav.length ? `<div class="lbl">Favoris</div><div class="mt-row">${fav.map(chip).join('')}</div>` : ''}
+      ${table.length ? `<div class="lbl">Ma table (liste Préparation)</div><div class="mt-row">${table.map(chip).join('')}</div>` : ''}
+      ${rec.length ? `<div class="lbl">Récents</div><div class="mt-row">${rec.slice(0, 8).map(chip).join('')}</div>` : ''}
+      <div class="lbl">Chercher un joueur</div><input type="search" class="mt-q" data-mtq="1" placeholder="Pseudo…" value="${esc(MTX.q)}" autocomplete="off" style="width:100%">
+      <div id="mtPres" class="mt-pres">${mtPickResults()}</div>`;
+  } else if (tab === 'pr') {
+    body = `<div class="small muted">Un profil regroupe tous les joueurs de ta base qui portent cette étiquette (≥ 100 mains).</div>
+      <div class="mt-row"><button class="mt-chip ${s.tg === 'f' ? 'on' : ''}" data-mttg2="f">Field moyen</button>${PROF_ORDER.filter(k => k !== 'unk').map(k => `<button class="mt-chip ${s.tg === 'a:' + k ? 'on' : ''}" data-mttg2="a:${k}" style="--pc:${PROF_COL[k]}"><i class="dot"></i>${PROF_LABEL[k]}</button>`).join('')}</div>`;
+  } else body = mtManBody();
+  return `<div class="mt-sh-h"><b>Siège ${SIM_LBL[SIM.n][i]} : choisir l'adversaire</b><button class="btn sm" data-mtclose="1">Fermer</button></div><div class="mt-sh-sec"><div class="mt-row mt-tabs">${tabs}</div>${body}</div>`;
+}
+function mtManBody() {
+  const F = fieldG().ALL, d = MTD, ex = mtManNames();
+  const fv = k => { const x = k === 'rfi' ? (F.rfiO ? 100 * F.rfiH / F.rfiO : null) : k === 'sh' ? (F.oos ? 100 * F.hos / F.oos : null) : k === 'ca' ? (F.oca ? 100 * F.hca / F.oca : null) : C.val(F, k === 'tb' ? '3b' : k).v; return x == null ? '' : Math.round(x); };
+  return `<div class="small muted">Pour un joueur absent de ta base. Renseigne ce que tu sais (HUD, notes) : le reste reste au niveau du field, et tes chiffres sont ramenés vers le field selon le nombre de mains.</div>
+    <div class="mt-row"><label class="small">Nom <input type="text" data-mtmd="name" value="${esc(d.name)}" placeholder="ex. Inconnu seat 3" style="width:190px"></label>
+      <label class="small">Mains vues <input type="number" min="5" max="2000" step="5" inputmode="numeric" data-mtmd="n" value="${d.n}" style="width:84px"></label></div>
+    <div class="mt-manrows">${MTM_F.map(([k, l, h]) => `<div class="mt-mrow" title="${esc(h)}"><span>${l}</span><button class="mt-step" data-mtms="${k}|-2">−</button><input type="number" inputmode="decimal" min="0" max="100" step="1" data-mtmv="${k}" value="${d.v[k] ?? ''}" placeholder="${fv(k)}"><button class="mt-step" data-mtms="${k}|2">+</button><span class="muted">%</span></div>`).join('')}</div>
+    <button class="btn primary" style="width:100%;margin-top:8px" data-mtmsave="1">Utiliser ces stats pour ce siège</button>
+    ${ex.length ? `<div class="lbl" style="margin-top:12px">Déjà saisis</div><div class="mt-row">${ex.map(n => `<span class="mt-mx"><button class="mt-chip" data-mtmload="${esc(n)}">${esc(n)}</button><button class="mt-chip" data-mtmdel="${esc(n)}" aria-label="Supprimer">✕</button></span>`).join('')}</div>` : ''}`;
+}
+function mtRemember(n) { MTX.rec = [n, ...MTX.rec.filter(x => x !== n)].slice(0, 10); mtxSave(); }
+
+// ---------- spots favoris, notes ----------
+function mtNK() { const i = SIM.sit === 'vsshove' ? SIM.shover : SIM.sit === 'vsopen' ? SIM.opener : -1, o = i >= 0 && SIM.seats[i] ? SIM.seats[i].tg : '-'; return [SIM.n, SIM.sit, SIM_LBL[SIM.n][SIM.hero], i >= 0 ? SIM_LBL[SIM.n][i] : '-', o].join('|'); }
+function mtSpotName() {
+  const o = SIM.sit === 'open' ? null : seatInfo(SIM.sit === 'vsshove' ? SIM.shover : SIM.opener);
+  const sit = SIM.sit === 'open' ? 'je parle en premier' : SIM.sit === 'vsopen' ? 'face à un open de ' + (o ? o.lbl + ' ' + o.label : '?') : 'face au tapis de ' + (o ? o.lbl + ' ' + o.label : '?');
+  return `${SIM_LBL[SIM.n][SIM.hero]} · ${sit} · ${mtNum(seatInfo(SIM.hero).stack)} bb · ${SIM.n} j.`;
+}
+const mtFavIdx = () => { const k = mtNK(), s = JSON.stringify(mtSnap()); return MTX.favS.findIndex(f => f.snap === s || (f.nk === k && f.tgs === mtTgs())); };
+const mtTgs = () => SIM.phys.map(x => x.tg + ':' + x.S).join(',');
+function mtSpotBar() {
+  const fi = mtFavIdx(), note = MTX.notes[mtNK()] || '';
+  return `<div class="mt-row mt-spotbar"><button class="mt-chip ${fi >= 0 ? 'on' : ''}" data-mtfavspot="1">${fi >= 0 ? '★ Spot favori' : '☆ Favori'}</button><button class="mt-chip ${MTX.noteEd ? 'on' : ''}" data-mtnote="1">📝 ${note ? 'Modifier la note' : 'Note'}</button><button class="mt-chip" data-mtsheet="fav">⭐ Mes spots (${MTX.favS.length})</button></div>
+    ${MTX.noteEd ? `<textarea id="mtNoteTa" rows="2" class="mt-ta" placeholder="Ta note sur ce spot (ex. contre lui, iso plus large)" data-mtnotev="1">${esc(note)}</textarea>` : note ? `<div class="mt-note">📝 ${esc(note)}</div>` : ''}`;
+}
+function mtFavSheet() {
+  const L = MTX.favS;
+  return `<div class="mt-sh-h"><b>Mes spots favoris</b><button class="btn sm" data-mtclose="1">Fermer</button></div><div class="mt-sh-sec">
+    ${L.length ? L.map((f, i) => `<div class="mt-prow"><button class="mt-pbtn" data-mtfload="${i}"><b>${esc(f.name)}</b>${MTX.notes[f.nk] ? `<small>📝 ${esc(MTX.notes[f.nk])}</small>` : ''}</button><button class="mt-star" data-mtfdel="${i}" aria-label="Supprimer">✕</button></div>`).join('') : '<div class="small muted">Aucun spot enregistré. Règle la table, choisis une situation, puis touche « ☆ Favori ».</div>'}</div>`;
+}
+
+// ---------- équité contre sa range (approximation : ses X % meilleures mains) ----------
+function mtKeyOpp(dec) { if (dec.kind === 'call') return SIM.shover; if (dec.kind === '3bet') return SIM.opener; return -1; }
+function mtEq(dec, cl) {
+  if (!cl) return null; const r = dec.f(cl); if (!r) return null;
+  if (dec.kind === 'call') { const s = seatInfo(SIM.shover); return { rows: [{ who: `${s.lbl} ${s.label}`, pct: r.shp, eq: r.eq, why: 'tapis' }], rngPct: r.shp }; }
+  const rows = (r.det || []).map(d => ({ who: `${d.b.lbl} ${d.b.label}`, pct: 100 * d.cp, eq: d.eq, why: dec.kind === 'open' ? 'paie' : 'continue' }));
+  return { rows, rngPct: rows.length ? rows[0].pct : null };
+}
+function mtEqBlock(dec, cl) {
+  const e = mtEq(dec, cl); if (!e || !e.rows.length) return '';
+  return `<div class="mt-eq"><div class="mt-title">Équité de ${esc(cl)} contre sa range</div>
+    ${e.rows.map(x => `<div class="mt-eqrow"><span>${esc(x.who)} <small class="muted">${x.why} avec ses ${Math.round(x.pct)} % meilleures mains</small></span><b>${Math.round(100 * x.eq)} %</b></div>`).join('')}
+    <div class="mt-row"><button class="mt-chip ${MTX.rng ? 'on' : ''}" data-mtrng="1">👁 Sa range sur la grille</button><span class="small muted">Approximation : la range est ses X % meilleures mains, calculée d'après ses fréquences.</span></div></div>`;
+}
+
+// ---------- flop par famille, contre cet adversaire ----------
+const MTF = { field: null, cache: new Map() };
+function mtFamAgg(list) { // list : [[hand, index du siège]] → { 'fam|role': E cumulés }
+  const out = {};
+  list.forEach(([h, i]) => { const fam = txFamOf(h); if (!fam) return; const A = ana(h), e = A.E[i]; if (!e || !e.sf || A.pfAgg < 0) return; const key = fam + '|' + (i === A.pfAgg ? 'A' : 'D'); C.add(out[key] || (out[key] = {}), e); });
+  return out;
+}
+function mtFieldFam() {
+  if (MTF.field) return MTF.field; const L = []; S.hands.forEach(h => { h.p.forEach((p, i) => { if (p !== S.hero) L.push([h, i]); }); }); return MTF.field = mtFamAgg(L);
+}
+function mtPlayerFam(name) {
+  let o = MTF.cache.get(name); if (o) return o; const L = []; (IDX.get(name) || []).forEach(k => { const h = S.hands[k], i = h.p.indexOf(name); if (i >= 0) L.push([h, i]); }); o = mtFamAgg(L); MTF.cache.set(name, o); return o;
+}
+function mtFlopRows(si, fam, role) {
+  const F = mtFieldFam()[fam + '|' + role] || {}, P = si && si.name ? (mtPlayerFam(si.name)[fam + '|' + role] || {}) : null;
+  const M = role === 'A' ? TXM.A : TXM.D;
+  return M.map(m => { const fo = F[m.o] || 0, q = fo ? (F[m.h] || 0) / fo : null, po = P ? P[m.o] || 0 : 0, ph = P ? P[m.h] || 0 : 0;
+    const est = q == null ? null : P ? (ph + 12 * q) / (po + 12) : q; return { m, est, q, n: po, raw: po ? ph / po : null, nf: fo }; });
+}
+function mtFlopHint(rows, role) {
+  const g = k => rows.find(r => r.m.k === k), out = [];
+  const d = r => r && r.est != null && r.q != null ? 100 * (r.est - r.q) : 0;
+  if (role === 'A') { if (d(g('cb')) >= 10) out.push('Il c-bet nettement plus que le field sur cette famille : check-raise et floats ont plus de valeur.'); else if (d(g('cb')) <= -10) out.push('Il c-bet moins que le field ici : un check de sa part est moins fort, mise-vol plus facile.'); if (d(g('cbt')) <= -10) out.push('Il abandonne souvent au turn : un float au flop se rentabilise.'); }
+  else { if (d(g('fc')) >= 10) out.push('Il se couche plus que le field face au c-bet : c-bet large, même avec peu.'); else if (d(g('fc')) <= -10) out.push('Il défend plus que le field : value plus fine, moins de bluffs purs.'); if (d(g('xr')) >= 4) out.push('Il check-raise plus que le field : prudence avec les mains moyennes.'); if (d(g('dk')) >= 4) out.push('Il donk plus que le field sur ces flops.'); }
+  return out;
+}
+function mtFlopBlock(dec) {
+  const head = `<div class="mt-row"><button class="mt-chip ${MTX.flop ? 'on' : ''}" data-mtflop="1">🃏 Flop contre lui</button></div>`;
+  if (!MTX.flop) return head;
+  const oi = dec ? mtKeyOpp(dec) : -1, si = oi >= 0 ? seatInfo(oi) : null, role = MTX.frole, fam = MTX.fam;
+  const rows = mtFlopRows(si, fam, role), fm = TXFK[fam];
+  return `<div class="mt-flop">${head}
+    <div class="small muted">${si ? esc(si.lbl + ' · ' + si.label) : 'Le field'}${si && !si.name ? ' : pas de mains individuelles, on lit le field' : ''}. Estimation ramenée vers le field selon son nombre d'occasions.</div>
+    <div class="mt-row">${TXFAM.map(f => `<button class="mt-chip ${fam === f.k ? 'on' : ''}" data-mtfam="${f.k}">${f.l}</button>`).join('')}</div>
+    <div class="mt-row"><button class="mt-chip ${role === 'A' ? 'on' : ''}" data-mtfrole="A">Il a relancé préflop</button><button class="mt-chip ${role === 'D' ? 'on' : ''}" data-mtfrole="D">Il a payé préflop</button></div>
+    <div class="small">${esc(fm.d)} <span class="muted">· ${esc(fm.ex)}</span></div>
+    <table class="mt-ft"><thead><tr><th class="l">${esc(fm.l)}</th><th>Lui (estimé)</th><th>Ses occasions</th><th>Field</th></tr></thead><tbody>${rows.map(r => `<tr><td class="l">${r.m.l}</td><td><b>${r.est == null ? '–' : txPc(r.est)}</b>${r.raw != null ? `<small class="muted"> brut ${txPc(r.raw)}</small>` : ''}</td><td>${r.n || (si && si.name ? 0 : '–')}</td><td>${r.q == null ? '–' : txPc(r.q)}</td></tr>`).join('')}</tbody></table>
+    ${mtFlopHint(rows, role).map(t => `<div class="mt-hint2">• ${esc(t)}</div>`).join('')}</div>`;
+}
+
+// ---------- réglages d'affichage ----------
+function mtViewSheet() {
+  return `<div class="mt-sh-h"><b>Affichage</b><button class="btn sm" data-mtclose="1">Fermer</button></div><div class="mt-sh-sec">
+    <div class="mt-row"><button class="mt-chip ${MTX.big ? 'on' : ''}" data-mtview="big">▣ Grille agrandie</button><button class="mt-chip ${MTX.light ? 'on' : ''}" data-mtview="light">☀️ Thème clair</button></div>
+    <div class="lbl">Couleurs de la grille</div>
+    <div class="mt-row"><label class="small">Main rentable <input type="color" data-mtcol="ok" value="${MTX.col.ok || '#1d6b4f'}"></label><label class="small">À retirer <input type="color" data-mtcol="bad" value="${MTX.col.bad || '#d9534f'}"></label><button class="btn ghost" data-mtview="colreset">Couleurs d'origine</button></div>
+    <div class="lbl">Stats sur les sièges</div><div class="mt-row"><button class="btn" data-mtsheet="hud">Choisir les stats…</button></div></div>`;
+}
+function mtRootStyle() { const c = MTX.col || {}; return `${c.ok ? '--felt:' + c.ok + ';--felt2:color-mix(in srgb,' + c.ok + ' 60%,#000);' : ''}${c.bad ? '--bad:' + c.bad + ';' : ''}`; }
+
+// ---------- événements (ajoutés à ceux du Mode table) ----------
+(function mt2Bind() {
+  const box = $('mtBox'); if (!box) return;
+  const seat = () => SIM.phys && SIM.phys[MTU.seat];
+  box.addEventListener('click', e => {
+    const t = e.target, g = s => t.closest(s); let b;
+    if ((b = g('[data-mtopen]'))) { MTU.sheet = b.dataset.mtopen; return renderMt(); }
+    if ((b = g('[data-mttab]'))) { MTX.tab = b.dataset.mttab; if (MTX.tab === 'man' && !MTD.name) MTD.name = 'Inconnu ' + (mtManNames().length + 1); mtxSave(); return renderMt(); }
+    if ((b = g('[data-mtpick]')) && seat()) { const n = b.dataset.mtpick; return mtDo(() => { seat().tg = 'p:' + n; ARCH.clear(); mtRemember(n); }); }
+    if ((b = g('[data-mttg2]')) && seat()) return mtDo(() => { seat().tg = b.dataset.mttg2; ARCH.clear(); });
+    if ((b = g('[data-mtfav]'))) { const n = b.dataset.mtfav; MTX.fav = MTX.fav.includes(n) ? MTX.fav.filter(x => x !== n) : [n, ...MTX.fav].slice(0, 20); mtxSave(); const r = $('mtPres'); if (r) { r.innerHTML = mtPickResults(); } else renderMt(); b.classList.toggle('on'); b.textContent = MTX.fav.includes(n) ? '★' : '☆'; return; }
+    // saisie manuelle
+    if ((b = g('[data-mtms]'))) { const [k, d] = b.dataset.mtms.split('|'), cur = MTD.v[k] === '' || MTD.v[k] == null ? NaN : +MTD.v[k]; const base = isFinite(cur) ? cur : (+(box.querySelector(`[data-mtmv="${k}"]`).placeholder) || 0); const nv = Math.max(0, Math.min(100, Math.round(base + +d))); MTD.v[k] = nv; box.querySelector(`[data-mtmv="${k}"]`).value = nv; return; }
+    if ((b = g('[data-mtmsave]')) && seat()) { const nm = (MTD.name || '').trim() || 'Inconnu'; MTX.man[nm] = { n: Math.max(5, +MTD.n || 30), ...MTD.v }; mtxSave(); return mtDo(() => { seat().tg = 'm:' + nm; ARCH.clear(); }); }
+    if ((b = g('[data-mtmload]'))) { const nm = b.dataset.mtmload, m = MTX.man[nm] || {}; MTD.name = nm; MTD.n = m.n || 30; MTD.v = { ...m }; delete MTD.v.n; if (seat()) { mtDo(() => { seat().tg = 'm:' + nm; ARCH.clear(); }, true); } return renderMt(); }
+    if ((b = g('[data-mtmdel]'))) { const nm = b.dataset.mtmdel; delete MTX.man[nm]; SIM.phys.forEach(x => { if (x.tg === 'm:' + nm) x.tg = 'f'; }); mtxSave(); simSave(); return renderMt(); }
+    // HUD
+    if ((b = g('[data-mthud]'))) { const k = b.dataset.mthud; MTX.hud = MTX.hud.includes(k) ? MTX.hud.filter(x => x !== k) : [...MTX.hud, k]; mtxSave(); return renderMt(); }
+    if ((b = g('[data-mthudset]'))) { MTX.hud = { none: [], std: ['vpip', 'pfr', '3b'], full: ['vpip', 'pfr', '3b', 'f3', 'cb', 'fc'] }[b.dataset.mthudset]; mtxSave(); return renderMt(); }
+    // favoris de spots, notes
+    if ((b = g('[data-mtfavspot]'))) { const i = mtFavIdx(); if (i >= 0) MTX.favS.splice(i, 1); else MTX.favS.unshift({ name: mtSpotName(), nk: mtNK(), tgs: mtTgs(), snap: JSON.stringify(mtSnap()) }); MTX.favS = MTX.favS.slice(0, 60); mtxSave(); return renderMt(); }
+    if ((b = g('[data-mtnote]'))) { MTX.noteEd = !MTX.noteEd; return renderMt(); }
+    if ((b = g('[data-mtfload]'))) { const f = MTX.favS[+b.dataset.mtfload]; if (!f) return; return mtDo(() => { SIM = { ...SIM_DEF(), ...JSON.parse(f.snap) }; SIM.seats = SIM.phys.slice(); simRebuild(); ARCH.clear(); }); }
+    if ((b = g('[data-mtfdel]'))) { MTX.favS.splice(+b.dataset.mtfdel, 1); mtxSave(); return renderMt(); }
+    // équité, flop
+    if ((b = g('[data-mtrng]'))) { MTX.rng = !MTX.rng; mtxSave(); return renderMt(); }
+    if ((b = g('[data-mtflop]'))) { MTX.flop = !MTX.flop; mtxSave(); return renderMt(); }
+    if ((b = g('[data-mtfam]'))) { MTX.fam = b.dataset.mtfam; mtxSave(); return renderMt(); }
+    if ((b = g('[data-mtfrole]'))) { MTX.frole = b.dataset.mtfrole; mtxSave(); return renderMt(); }
+    // affichage
+    if ((b = g('[data-mtview]'))) { const k = b.dataset.mtview; if (k === 'colreset') MTX.col = { ok: '', bad: '' }; else MTX[k] = !MTX[k]; mtxSave(); return renderMt(); }
+  });
+  box.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset.mtq != null) { MTX.q = t.value; const r = $('mtPres'); if (r) r.innerHTML = mtPickResults(); return; }
+    if (t.dataset.mtmv != null) { MTD.v[t.dataset.mtmv] = t.value === '' ? '' : Math.max(0, Math.min(100, +t.value)); return; }
+    if (t.dataset.mtmd) { if (t.dataset.mtmd === 'name') MTD.name = t.value; else MTD.n = Math.max(5, +t.value || 30); }
+  });
+  box.addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.mtnotev != null) { const v = t.value.trim(), k = mtNK(); if (v) MTX.notes[k] = v; else delete MTX.notes[k]; MTX.noteEd = false; mtxSave(); return renderMt(); }
+    if (t.dataset.mtcol) { MTX.col[t.dataset.mtcol] = t.value; mtxSave(); const r = $('mtRoot'); if (r) r.setAttribute('style', mtRootStyle()); return; }
+    if (t.dataset.mtstk != null && seat()) return mtDo(() => { seat().S = Math.max(0.5, Math.min(300, Math.round((+t.value || 1) * 2) / 2)); }, true);
+  });
 })();
 
 // ===================== v34 : LECTURE À VOIX HAUTE =====================
